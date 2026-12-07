@@ -28,6 +28,13 @@ const projects: CaseStudy[] = [
     href: "/case-study/lakewood-ranch-redesign",
   },
   {
+    slug: "grand-theft-carplay",
+    title: "Grand Theft CarPlay",
+    description: "A navigation and radio app for iPhone and CarPlay, drawn like the minimap from every GTA game",
+    image: "/images/gtc/card.jpg",
+    href: "/case-study/grand-theft-carplay",
+  },
+  {
     slug: "recent-works",
     title: "Recent Works",
     description: "Recently made projects in Photoshop, Illustrator, and more.",
