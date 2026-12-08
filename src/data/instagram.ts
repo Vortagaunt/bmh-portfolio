@@ -12,4 +12,6 @@ export const IG_POSTS = {
   am846: igPost("DdKyRk7jPrL"),
   /** "some band designs i made :P" — Mustang Spotlight band posters, Oct 11, 2026 */
   bandSpotlights: igPost("DeXnkAQGI7a"),
+  /** "let's go over this one more time..." — FFCC Outdoor 2026 recap, Nov 25, 2026 */
+  ffccRecap: igPost("DgLMfQMqaUG"),
 } as const;
