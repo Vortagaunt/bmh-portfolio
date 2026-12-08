@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 // Sorted from tallest aspect ratio → squares → widest. Last row pairs
 // the narrow "Brothers" tile with the wide "Dirty Sara-Soda" logo so the
 // grid closes out cleanly.
-const photos: (ZoomItem & { ratio: "square" | "wide" | "tall" | "portrait" | "poster" | "banner" })[] = [
+const photos: (ZoomItem & { ratio: "square" | "wide" | "tall" | "portrait" | "poster" | "banner" | "onesheet" | "letter" | "fourfive"; center?: boolean })[] = [
   // Posters / portraits
   { src: "/images/raized-wrong.jpg", download: "/images/full/raized-wrong.png", alt: "Raized Wrong — Louder Than Yesterday tour poster", title: "Raized Wrong — Louder Than Yesterday", medium: "Tour poster", project: "Raized Wrong", description: "Tour poster for the Louder Than Yesterday run — type-led, built to read at a distance and survive being stapled to a pole.", ratio: "portrait" },
   { src: "/images/846am-poster.png", alt: "8:46 AM — short documentary poster", title: "8:46 AM", date: "2026", medium: "Film poster", project: "8:46 AM", description: "Poster for the short documentary on September 11th — directed, shot and edited start to finish. Winner, Manatee Film Rush, and a Jim Harbin Student Festival selection.", ratio: "portrait" },
@@ -50,8 +50,13 @@ const photos: (ZoomItem & { ratio: "square" | "wide" | "tall" | "portrait" | "po
 
   { src: "/images/vultures3.jpg", download: "/images/full/vultures3.jpg", alt: "Vultures 3 — album cover", title: "Vultures 3", date: "June 2026", medium: "Concept album cover", description: "Concept cover — stark, near-monochrome, built around a single central figure.", ratio: "square" },
   { src: "/images/selfactualize.jpg", download: "/images/full/selfactualize.png", alt: "Self Actualize — album cover", title: "Self Actualize", date: "July 2026", medium: "Concept album cover", description: "Concept cover exploring self-image through layered photographic treatment.", ratio: "square" },
-  { src: "/images/bbpb.jpg", download: "/images/full/bbpb.png", alt: "BBPB — album cover", title: "BBPB", date: "January 2026", medium: "Concept album cover", description: "Concept cover — a square composition worked entirely in Photoshop.", ratio: "square" },
+  { src: "/images/ye-soldier-field.jpg", download: "/images/full/ye-soldier-field.jpg", alt: "Ye — Live at Soldier Field, 9.04.26 — event poster", title: "Ye — Live at Soldier Field", date: "September 2026", medium: "Concert poster", description: "Concert poster for the Soldier Field date — two figures on a painted moon in front of the Chicago skyline, with the show details kept small at the top.", ratio: "square" },
+  { src: "/images/its-ye.jpg", download: "/images/full/its-ye.jpg", alt: "It's Ye — stream thumbnail with purple lightning", title: "It's Ye", date: "July 2026", medium: "Stream thumbnail", project: "AUGER", description: "Part of the \"It's ___\" thumbnail series for AUGER's streams: cut-out portrait, purple storm, glowing title.", ratio: "square" },
   { src: "/images/doomsday.jpg", download: "/images/full/doomsday.png", alt: "Doomsday — poster", title: "Doomsday", date: "July 2026", medium: "Concept film poster", description: "Concept one-sheet — full billing block, title treatment and key art built to the proportions of a real theatrical poster.", ratio: "poster" },
+  { src: "/images/ye-world-tour.jpg", download: "/images/full/ye-world-tour.jpg", alt: "Ye — The World Tour poster", title: "Ye — The World Tour", date: "November 2026", medium: "Tour poster", description: "Tour poster — one figure on a stage above the curve of the earth, with the title split into the four corners.", ratio: "onesheet" },
+  { src: "/images/lrhs-ben-braun.jpg", download: "/images/full/lrhs-ben-braun.png", alt: "Ben Braun — LRHS drum line tenor poster", title: "Ben Braun — Drum Line", date: "October 2026", medium: "Marching band poster", project: "LRHS Band", description: "One poster from a series for the Lakewood Ranch High School marching band's \"Eternal\" season: a live shot, warm flare and a two-weight name lockup.", ratio: "letter" },
+  { src: "/images/lrhs-ffcc-recap.jpg", download: "/images/full/lrhs-ffcc-recap.png", alt: "FFCC Outdoor 2026 recap — Lakewood Ranch High School", title: "FFCC Outdoor 2026 Recap", date: "November 2026", medium: "Season recap", project: "LRHS Band", description: "Season recap for the band's FFCC Outdoor run, with the staff, the show, the awards and a state finals finish, set on a heat gradient that matches the circuit's \"Bring the Heat\" theme.", ratio: "fourfive" },
+  { src: "/images/bbpb.jpg", download: "/images/full/bbpb.png", alt: "BBPB — album cover", title: "BBPB", date: "January 2026", medium: "Concept album cover", description: "Concept cover — a square composition worked entirely in Photoshop.", ratio: "square", center: true },
   { src: "/images/google.png", download: "/images/full/google.png", alt: "Google — concept visual", title: "Google — Redesign", date: "March 2026", medium: "Identity concept", description: "Identity concept: the wordmark rebuilt so the search field becomes the second o, set on a full-spectrum gradient.", ratio: "banner" },
   { src: "/images/agr30hr2.jpg", download: "/images/full/agr30hr2.png", alt: "AGR 30HR2 — 30 Hour Weekend stream art", title: "AUGER — 30 Hour Weekend", date: "October 2025", medium: "Stream key art", project: "AUGER", description: "Key art for a 30-hour charity stream weekend — blackletter title, portrait inset, and the broadcast dates set large.", ratio: "banner" },
 ];
@@ -63,6 +68,9 @@ const ratioClass: Record<string, string> = {
   portrait: "col-span-12 md:col-span-6",
   poster: "col-span-12 md:col-span-6",
   banner: "col-span-12",
+  onesheet: "col-span-12 md:col-span-6",
+  letter: "col-span-12 md:col-span-6",
+  fourfive: "col-span-12 md:col-span-6",
 };
 
 const ratioAspect: Record<string, string> = {
@@ -72,6 +80,9 @@ const ratioAspect: Record<string, string> = {
   portrait: "0.75 / 1",
   poster: "0.675 / 1",   // 1944x2880, exact
   banner: "1.75 / 1",    // 3840x2160 and 6979x4000, near-exact
+  onesheet: "0.6486 / 1", // 7200x11100, exact
+  letter: "0.7727 / 1",   // 2550x3300, exact
+  fourfive: "0.8 / 1",    // 2400x3000, exact
 };
 
 export default function RecentWorksPage() {
@@ -134,7 +145,7 @@ export default function RecentWorksPage() {
                   variant="up"
                   delay={(i % 6) * 60}
                   duration={1100}
-                  className={ratioClass[p.ratio]}
+                  className={`${ratioClass[p.ratio]}${p.center ? " md:col-start-4" : ""}`}
                 >
                   <div
                     className="media-elevated group relative w-full overflow-hidden bg-[#cfcfcf]"
