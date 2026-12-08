@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { IG_POSTS } from "@/data/instagram";
 import { CaseStudyLayout, type CaseStudyData } from "@/components/CaseStudyLayout";
 import { SiteHeader } from "@/components/SiteHeader";
 import { GridBackdrop } from "@/components/GridBackdrop";
@@ -40,6 +41,9 @@ const data: CaseStudyData = {
     title: "8:46 AM — a short documentary by Bronx Hanratty",
     caption: "8:46 AM · Short documentary · 2026",
   },
+  links: [
+    { label: "See the 25th-anniversary post on Instagram", href: IG_POSTS.am846, newTab: true },
+  ],
   meta: [
     { label: "Year", value: "2026" },
     { label: "Role", value: "Director · Editor" },

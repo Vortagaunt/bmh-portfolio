@@ -17,6 +17,7 @@ const zoomItems: ZoomItem[] = EXAMPLES.map((e) => ({
   title: e.title,
   medium: e.format,
   project: "Made in Mustang Studio",
+  instagram: "instagram" in e ? e.instagram : undefined,
 }));
 
 /**

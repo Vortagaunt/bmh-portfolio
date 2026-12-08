@@ -45,6 +45,8 @@ export interface CaseStudyLink {
   href: string;
   /** Set true for hrefs that point to static HTML outside Next.js routing */
   external?: boolean;
+  /** Open in a new tab (Instagram posts and other off-site pages). */
+  newTab?: boolean;
   /** Colour the destination paints on first frame, so the exit fade lands on
    *  a matching frame instead of cutting. Only needed for external targets
    *  that do not share the site palette. */
@@ -239,7 +241,18 @@ export function CaseStudyHero({
                     <span className="transition-transform duration-500 group-hover:translate-x-1">→</span>
                   </>
                 );
-                return isExternal ? (
+                return link.newTab ? (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className={className}
+                  >
+                    <span>{link.label}</span>
+                    <span className="transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">↗</span>
+                  </a>
+                ) : isExternal ? (
                   <a
                     key={link.href}
                     href={link.href}

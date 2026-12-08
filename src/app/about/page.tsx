@@ -6,6 +6,7 @@ import { GridBackdrop } from "@/components/GridBackdrop";
 import { Footer } from "@/components/Footer";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { Reveal } from "@/components/Reveal";
+import { INSTAGRAM_URL } from "@/data/instagram";
 import { AgeCounter } from "@/components/AgeCounter";
 
 export const metadata: Metadata = {
@@ -66,6 +67,7 @@ const toolkit = [
 const contact = [
   { label: "Resume", href: "/resume" },
   { label: "Email", href: "mailto:bronxhanratty@gmail.com" },
+  { label: "Instagram", href: INSTAGRAM_URL },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/bronx-hanratty-57a8212b6" },
   { label: "x.com", href: "https://x.com/vortagaunt" },
 ];

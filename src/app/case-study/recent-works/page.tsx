@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ZoomImage, type ZoomItem } from "@/components/ZoomImage";
 import Link from "next/link";
+import { IG_POSTS } from "@/data/instagram";
 import { SiteHeader } from "@/components/SiteHeader";
 import { GridBackdrop } from "@/components/GridBackdrop";
 import { Footer } from "@/components/Footer";
@@ -32,7 +33,7 @@ export const metadata: Metadata = {
 const photos: (ZoomItem & { ratio: "square" | "wide" | "tall" | "portrait" | "poster" | "banner" | "onesheet" | "letter" | "fourfive"; center?: boolean })[] = [
   // Posters / portraits
   { src: "/images/raized-wrong.jpg", download: "/images/full/raized-wrong.png", alt: "Raized Wrong — Louder Than Yesterday tour poster", title: "Raized Wrong — Louder Than Yesterday", medium: "Tour poster", project: "Raized Wrong", description: "Tour poster for the Louder Than Yesterday run — type-led, built to read at a distance and survive being stapled to a pole.", ratio: "portrait" },
-  { src: "/images/846am-poster.png", alt: "8:46 AM — short documentary poster", title: "8:46 AM", date: "2026", medium: "Film poster", project: "8:46 AM", description: "Poster for the short documentary on September 11th — directed, shot and edited start to finish. Winner, Manatee Film Rush, and a Jim Harbin Student Festival selection.", ratio: "portrait" },
+  { src: "/images/846am-poster.png", alt: "8:46 AM — short documentary poster", title: "8:46 AM", date: "2026", medium: "Film poster", project: "8:46 AM", description: "Poster for the short documentary on September 11th — directed, shot and edited start to finish. Winner, Manatee Film Rush, and a Jim Harbin Student Festival selection.", instagram: IG_POSTS.am846, ratio: "portrait" },
   { src: "/images/yarg.png", alt: "YARG band poster", title: "YARG", medium: "Band poster", description: "Live-shot band poster with a custom display lockup set over the performance.", ratio: "portrait" },
   { src: "/images/earth-cost.png", alt: "How much does the Earth cost? — concert visual", title: "How Much Does the Earth Cost?", medium: "Concert visual", description: "Concert visual — a lone figure on the curve of the planet, built for projection behind a live set.", ratio: "portrait" },
   // Squares

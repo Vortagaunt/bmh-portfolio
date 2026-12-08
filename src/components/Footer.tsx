@@ -1,9 +1,11 @@
 import { FloretIcon } from "./icons";
 import { Reveal } from "./Reveal";
 import { IpodDock } from "./IpodDock";
+import { INSTAGRAM_URL } from "@/data/instagram";
 
 const contactLinks = [
   { label: "(Email)", href: "mailto:bronxhanratty@gmail.com" },
+  { label: "(Instagram)", href: INSTAGRAM_URL },
   { label: "(LinkedIn)", href: "https://www.linkedin.com/in/bronx-hanratty-57a8212b6" },
   { label: "(x.com)", href: "https://x.com/vortagaunt" },
 ];
