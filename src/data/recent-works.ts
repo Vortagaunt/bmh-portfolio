@@ -1,0 +1,68 @@
+import type { ZoomItem } from "@/components/ZoomImage";
+import { IG_POSTS } from "@/data/instagram";
+
+/* Everything on /case-study/recent-works. Add a new piece here (newest at
+   the bottom is fine — the page sorts nothing). `group` decides its filter,
+   `ratio` its shape. The frozen copy at /case-study/recent-works/classic
+   keeps its own list on purpose. */
+
+export type WorkGroup = "covers" | "posters" | "band" | "stream" | "identity" | "other";
+export type WorkRatio = "square" | "wide" | "tall" | "portrait" | "poster" | "banner" | "onesheet" | "letter" | "fourfive";
+
+export type Work = ZoomItem & { group: WorkGroup; ratio: WorkRatio; center?: boolean };
+
+export const WORK_GROUPS: { id: WorkGroup; label: string }[] = [
+  { id: "covers", label: "Album covers" },
+  { id: "posters", label: "Posters" },
+  { id: "band", label: "LRHS Band" },
+  { id: "stream", label: "Stream art" },
+  { id: "identity", label: "Marks & identity" },
+  { id: "other", label: "Illustration & more" },
+];
+
+/** Width ÷ height for each shape (exact where the file sizes are known). */
+export const RATIO: Record<WorkRatio, number> = {
+  wide: 1.6,
+  tall: 0.9,
+  square: 1,
+  portrait: 0.75,
+  poster: 0.675,
+  banner: 1.75,
+  onesheet: 0.6486,
+  letter: 0.7727,
+  fourfive: 0.8,
+};
+
+export const WORKS: Work[] = [
+  // Posters / portraits
+  { src: "/images/raized-wrong.jpg", download: "/images/full/raized-wrong.png", alt: "Raized Wrong — Louder Than Yesterday tour poster", title: "Raized Wrong — Louder Than Yesterday", medium: "Tour poster", project: "Raized Wrong", description: "Tour poster for the Louder Than Yesterday run — type-led, built to read at a distance and survive being stapled to a pole.", group: "posters", ratio: "portrait" },
+  { src: "/images/846am-poster.png", alt: "8:46 AM — short documentary poster", title: "8:46 AM", date: "2026", medium: "Film poster", project: "8:46 AM", description: "Poster for the short documentary on September 11th — directed, shot and edited start to finish. Winner, Manatee Film Rush, and a Jim Harbin Student Festival selection.", instagram: IG_POSTS.am846, group: "posters", ratio: "portrait" },
+  { src: "/images/yarg.png", alt: "YARG band poster", title: "YARG", medium: "Band poster", description: "Live-shot band poster with a custom display lockup set over the performance.", group: "posters", ratio: "portrait" },
+  { src: "/images/earth-cost.png", alt: "How much does the Earth cost? — concert visual", title: "How Much Does the Earth Cost?", medium: "Concert visual", description: "Concert visual — a lone figure on the curve of the planet, built for projection behind a live set.", group: "posters", ratio: "portrait" },
+  // Squares
+  { src: "/images/red-portrait.png", alt: "Painted-text portrait single cover", title: "Painted Text Portrait", medium: "Single cover", description: "Single cover: a portrait overpainted with hand-drawn type, the lettering following the form of the face rather than sitting on top of it.", group: "covers", ratio: "square" },
+  { src: "/images/north-west.png", alt: "北西 / Northwest album cover", title: "北西 / Northwest", medium: "Concept album cover", description: "Concept cover pairing Japanese and Latin type over a high-contrast halftone treatment.", group: "covers", ratio: "square" },
+  { src: "/images/yeezus.png", alt: "Yeezus CD reinterpretation", title: "Yeezus — Reinterpretation", medium: "Concept album cover", description: "A reinterpretation of the Yeezus packaging as a physical object — jewel case, price stickers, and the red tape treatment rebuilt from scratch.", group: "covers", ratio: "square" },
+  { src: "/images/kanye-bear.png", alt: "Kanye bear album cover", title: "Dropout Bear", medium: "Concept album cover", description: "Concept cover built around the dropout bear, framed in ornamental gold.", group: "covers", ratio: "square" },
+  { src: "/images/minidisc.png", alt: "MiniDisc render", title: "MiniDisc", medium: "Product render", description: "Render of a MiniDisc — a study in reflective plastic, chromatic edges and dead-centre composition.", group: "other", ratio: "square" },
+  { src: "/images/guitar-hero-20.png", alt: "Guitar Hero 20 anniversary mark", title: "Guitar Hero 20", medium: "Anniversary mark", description: "Anniversary mark — chrome-and-neon numerals over brick, in the spirit of the original game's packaging.", group: "identity", ratio: "square" },
+  { src: "/images/skydive.png", alt: "Skydive / red sun illustration", title: "Skydive", medium: "Illustration", description: "Illustration — a red figure falling through cloud under a red sun, on a hard gradient sky.", group: "other", ratio: "square" },
+  { src: "/images/vorty.png", alt: "Vorty sticker design", title: "Vorty", medium: "Sticker design", description: "Die-cut sticker design — a masked character on orange, drawn to survive being printed small.", group: "identity", ratio: "square" },
+  // Closer row — narrow + wide pair
+  { src: "/images/brothers.jpg", download: "/images/full/brothers.png", alt: "Brothers — early concept work", title: "Brothers", medium: "Concept work", description: "Early concept work, kept here as a marker of where the visual language started.", group: "other", ratio: "tall" },
+  { src: "/images/dirty-sara-soda.png", alt: "Dirty Sara-Soda Jerks brand mark", title: "Dirty Sara-Soda Jerks", medium: "Brand mark", project: "Dirty Sara-Soda", description: "Launch mark and identity for a family-run mobile soda business.", group: "identity", ratio: "wide" },
+
+  { src: "/images/vultures3.jpg", download: "/images/full/vultures3.jpg", alt: "Vultures 3 — album cover", title: "Vultures 3", date: "June 2026", medium: "Concept album cover", description: "Concept cover — stark, near-monochrome, built around a single central figure.", group: "covers", ratio: "square" },
+  { src: "/images/selfactualize.jpg", download: "/images/full/selfactualize.png", alt: "Self Actualize — album cover", title: "Self Actualize", date: "July 2026", medium: "Concept album cover", description: "Concept cover exploring self-image through layered photographic treatment.", group: "covers", ratio: "square" },
+  { src: "/images/ye-soldier-field.jpg", download: "/images/full/ye-soldier-field.jpg", alt: "Ye — Live at Soldier Field, 9.04.26 — event poster", title: "Ye — Live at Soldier Field", date: "September 2026", medium: "Concert poster", description: "Concert poster for the Soldier Field date — two figures on a painted moon in front of the Chicago skyline, with the show details kept small at the top.", group: "posters", ratio: "square" },
+  { src: "/images/its-ye.jpg", download: "/images/full/its-ye.jpg", alt: "It's Ye — stream thumbnail with purple lightning", title: "It's Ye", date: "July 2026", medium: "Stream thumbnail", project: "AUGER", description: "Part of the \"It's ___\" thumbnail series for AUGER's streams: cut-out portrait, purple storm, glowing title.", group: "stream", ratio: "square" },
+  { src: "/images/yeezus-skull.jpg", download: "/images/full/yeezus-skull.png", alt: "Yeezus — God Wants You: a collaged skull with a CD, price stickers and red tape", title: "Yeezus — God Wants You", date: "November 2026", medium: "Concept album cover", description: "Another take on Yeezus: a screen-printed skull collaged with a CD, thrift-store price stickers and the red tape, under a ghosted outline of the title.", group: "covers", ratio: "square" },
+  { src: "/images/yandhi-skull.jpg", download: "/images/full/yandhi-skull.png", alt: "Yandhi skull — a purple skull with a CD breaking through it", title: "Yandhi Skull", date: "November 2026", medium: "Social post", description: "Post made as the Yandhi version of the skull: the same CD breaking through, re-coloured in soft purple on white.", group: "other", ratio: "square" },
+  { src: "/images/doomsday.jpg", download: "/images/full/doomsday.png", alt: "Doomsday — poster", title: "Doomsday", date: "July 2026", medium: "Concept film poster", description: "Concept one-sheet — full billing block, title treatment and key art built to the proportions of a real theatrical poster.", group: "posters", ratio: "poster" },
+  { src: "/images/ye-world-tour.jpg", download: "/images/full/ye-world-tour.jpg", alt: "Ye — The World Tour poster", title: "Ye — The World Tour", date: "November 2026", medium: "Tour poster", description: "Tour poster — one figure on a stage above the curve of the earth, with the title split into the four corners.", group: "posters", ratio: "onesheet" },
+  { src: "/images/lrhs-ben-braun.jpg", download: "/images/full/lrhs-ben-braun.png", alt: "Ben Braun — LRHS drum line tenor poster", title: "Ben Braun — Drum Line", date: "October 2026", medium: "Marching band poster", project: "LRHS Band", description: "One poster from a series for the Lakewood Ranch High School marching band's \"Eternal\" season: a live shot, warm flare and a two-weight name lockup.", instagram: IG_POSTS.bandSpotlights, group: "band", ratio: "letter" },
+  { src: "/images/lrhs-ffcc-recap.jpg", download: "/images/full/lrhs-ffcc-recap.png", alt: "FFCC Outdoor 2026 recap — Lakewood Ranch High School", title: "FFCC Outdoor 2026 Recap", date: "November 2026", medium: "Season recap", project: "LRHS Band", description: "Season recap for the band's FFCC Outdoor run, with the staff, the show, the awards and a state finals finish, set on a heat gradient that matches the circuit's \"Bring the Heat\" theme.", instagram: IG_POSTS.ffccRecap, group: "band", ratio: "fourfive" },
+  { src: "/images/bbpb.jpg", download: "/images/full/bbpb.png", alt: "BBPB — album cover", title: "BBPB", date: "January 2026", medium: "Concept album cover", description: "Concept cover — a square composition worked entirely in Photoshop.", group: "covers", ratio: "square", center: true },
+  { src: "/images/google.png", download: "/images/full/google.png", alt: "Google — concept visual", title: "Google — Redesign", date: "March 2026", medium: "Identity concept", description: "Identity concept: the wordmark rebuilt so the search field becomes the second o, set on a full-spectrum gradient.", group: "identity", ratio: "banner" },
+  { src: "/images/agr30hr2.jpg", download: "/images/full/agr30hr2.png", alt: "AGR 30HR2 — 30 Hour Weekend stream art", title: "AUGER — 30 Hour Weekend", date: "October 2025", medium: "Stream key art", project: "AUGER", description: "Key art for a 30-hour charity stream weekend — blackletter title, portrait inset, and the broadcast dates set large.", group: "stream", ratio: "banner" },
+];

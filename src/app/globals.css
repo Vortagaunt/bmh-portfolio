@@ -387,6 +387,55 @@
   to   { opacity: 1; transform: scale(1); }
 }
 
+/* 8:46 AM television (RetroTV.tsx): the tube warming up and switching off,
+   the lights coming back up, and a faint flicker on the idle picture. */
+@keyframes tv-lights-up {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+@keyframes tv-theater-out {
+  from { opacity: 1; transform: scale(1); }
+  to   { opacity: 0; transform: scale(0.97); }
+}
+@keyframes tv-warmup {
+  0%   { opacity: 1; transform: scale(0, 0.004); }
+  30%  { opacity: 1; transform: scale(1, 0.004); }
+  55%  { opacity: 1; transform: scale(1, 1); }
+  100% { opacity: 0; transform: scale(1, 1); }
+}
+@keyframes tv-cooldown {
+  0%   { opacity: 0.9; transform: scale(1, 1); }
+  45%  { opacity: 1; transform: scale(1, 0.004); }
+  80%  { opacity: 1; transform: scale(0.02, 0.004); }
+  100% { opacity: 0; transform: scale(0, 0); }
+}
+@keyframes tv-flicker {
+  0%, 100% { opacity: 1; }
+  47% { opacity: 0.94; }
+  50% { opacity: 1; }
+  52% { opacity: 0.96; }
+}
+.tv-warmup { animation: tv-warmup 0.9s cubic-bezier(.3,.6,.2,1) both; box-shadow: 0 0 40px 10px rgba(255,255,255,0.7); }
+.tv-cooldown { animation: tv-cooldown 0.5s ease-in both; box-shadow: 0 0 30px 8px rgba(255,255,255,0.6); }
+.tv-flicker { animation: tv-flicker 3.2s steps(1, end) infinite; }
+
+/* Recent Works: the banner's drifting rows, and pieces settling in when the
+   filter changes. */
+@keyframes rw-marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@keyframes rw-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+.rw-in { animation: rw-in 0.6s cubic-bezier(.2,.7,.1,1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .tv-warmup, .tv-cooldown, .tv-flicker, .rw-in, [style*="rw-marquee"] { animation: none !important; }
+  .tv-warmup, .tv-cooldown { opacity: 0 !important; }
+  .tv-flicker { opacity: 1 !important; }
+}
+
 /* Wrong-passcode shake for the vault gate dialog */
 @keyframes dialog-shake {
   0%, 100% { transform: translateX(0); }
