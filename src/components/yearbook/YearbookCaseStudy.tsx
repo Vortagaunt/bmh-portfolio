@@ -1,9 +1,9 @@
 import Image from "next/image";
-import type { CSSProperties } from "react";
 import { RichText } from "../CaseStudyLayout";
 import { Reveal } from "../Reveal";
 import { ZoomImage, type ZoomItem } from "../ZoomImage";
 import { Chapter, MetaAndOverview, NextProject, Stage, StatRow } from "../cs/Kit";
+import { BOOK, BOOK_PAGES, BookMap, KIT_COUNT, PageKit, PORTRAIT_PAGES } from "./YearbookKit";
 
 /* ─────────────────────────────────────────────────────────────────────
    DMJ Yearbook 2025-2026 — "DMJ Wrapped". Rebuilt Dec 2026 in the same
@@ -14,7 +14,6 @@ import { Chapter, MetaAndOverview, NextProject, Stage, StatRow } from "../cs/Kit
 
 const BLACK = "#0b0b0c";
 const ORANGE = "#ff6b1a";
-const BLUE = "#2f6bff";
 const PINK = "#ff3fa4";
 const ACCENT = `linear-gradient(135deg, ${PINK}, ${ORANGE} 60%, #ffb020)`;
 
@@ -24,34 +23,6 @@ const PAGES: ZoomItem[] = [
   { src: "/images/yearbook-soccer.png", alt: "Boys Soccer — page of match photos", title: "Boys Soccer", description: "Match photos at night, set on the same grid." },
   { src: "/images/yearbook-tsa.png", alt: "Technology Student Association page", title: "TSA", description: "The Technology Student Association, with its own mark at the top." },
   { src: "/images/yearbook-mash.png", alt: "MASH — a fortune game page to fill in", title: "MASH", description: "A page to play on: the MASH fortune game, ready to fill in." },
-];
-
-/** The three layouts every page was built from, drawn as tiny schematics. */
-const PRIMITIVES: { name: string; note: string; tiles: { c: string; style: CSSProperties }[] }[] = [
-  {
-    name: "Full-bleed",
-    note: "One photo runs off the page, the title rides the ribbon.",
-    tiles: [{ c: "photo", style: { inset: "0" } }, { c: "ribbon", style: { left: "-6%", top: "6%", width: "70%", height: "16%" } }],
-  },
-  {
-    name: "Half-spread",
-    note: "A lead photo and a stack, split down the grid.",
-    tiles: [
-      { c: "ribbon", style: { left: "-6%", top: "5%", width: "60%", height: "14%" } },
-      { c: "photo", style: { left: "6%", top: "25%", width: "52%", height: "70%" } },
-      { c: "photo", style: { left: "62%", top: "6%", width: "32%", height: "28%" } },
-      { c: "photo", style: { left: "62%", top: "37%", width: "32%", height: "28%" } },
-      { c: "photo", style: { left: "62%", top: "68%", width: "32%", height: "27%" } },
-    ],
-  },
-  {
-    name: "Quote callout",
-    note: "A big quote card, like the lyrics card in the app.",
-    tiles: [
-      { c: "photo", style: { left: "6%", top: "6%", width: "88%", height: "40%" } },
-      { c: "quote", style: { left: "6%", top: "52%", width: "88%", height: "42%" } },
-    ],
-  },
 ];
 
 export function YearbookCaseStudy() {
@@ -155,10 +126,10 @@ export function YearbookCaseStudy() {
             <StatRow
               className="relative col-span-12 mt-12 lg:mt-14"
               stats={[
-                ["112", "pages, hardcover"],
-                ["12", "column grid"],
-                ["3", "layouts every page is built from"],
-                ["1", "theme: *Spotify Wrapped*"],
+                [String(BOOK_PAGES), "pages, hardcover"],
+                [String(BOOK.length), "sections, cover to autographs"],
+                [String(KIT_COUNT), "page types, one kit"],
+                [String(PORTRAIT_PAGES), "pages of school photos"],
               ]}
             />
           </div>
@@ -199,43 +170,23 @@ export function YearbookCaseStudy() {
         id="system"
         accent={ACCENT}
         title="One kit, every page"
-        lede="A 12-column grid and three layouts — full-bleed, half-spread and quote callout — that combine into any page type. A tight display sans for the sections, an italic serif for the moments. Every spread comes from the same kit, so the book reads as one document."
+        lede="Twelve kinds of page, one kit: the same black ground, orange and electric-blue ribbons carrying every title, the same rounded photo frames. From the portrait pages to the club pages to the ABCs, every spread comes from it — so 112 pages read as one book."
       >
         <Stage background={BLACK} className="p-5 sm:p-10">
-          <ul className="grid gap-8 sm:grid-cols-3 sm:gap-8">
-            {PRIMITIVES.map((p, i) => (
-              <li key={p.name}>
-                <Reveal variant="up" delay={i * 110} duration={1000}>
-                  <div className="relative mx-auto w-full max-w-[280px] overflow-hidden rounded-[6px] bg-[#151517] ring-1 ring-white/10" style={{ aspectRatio: "1700 / 2200" }}>
-                    {/* 12-column grid, faint */}
-                    <div aria-hidden className="absolute inset-[6%] grid grid-cols-12 gap-[3%] opacity-[0.05]">
-                      {Array.from({ length: 12 }, (_, k) => (
-                        <span key={k} className="bg-white" />
-                      ))}
-                    </div>
-                    {p.tiles.map((tile, k) => (
-                      <span
-                        key={k}
-                        className="absolute rounded-[4px]"
-                        style={{
-                          ...tile.style,
-                          background:
-                            tile.c === "ribbon"
-                              ? `linear-gradient(100deg, ${ORANGE}, #ff9a3d)`
-                              : tile.c === "quote"
-                                ? `linear-gradient(160deg, ${ORANGE}, ${BLUE})`
-                                : "#3b3b40",
-                          transform: tile.c === "ribbon" ? "rotate(-6deg)" : undefined,
-                        }}
-                      />
-                    ))}
-                  </div>
-                  <p className="mt-5 text-center text-[15px] font-semibold tracking-tight text-white">{p.name}</p>
-                  <p className="mx-auto mt-1 max-w-[30ch] text-center text-[13.5px] leading-[1.5] text-white/60">{p.note}</p>
-                </Reveal>
-              </li>
-            ))}
-          </ul>
+          <div className="flex flex-wrap items-baseline justify-between gap-3">
+            <h3 className="text-[18px] font-semibold tracking-tight text-white sm:text-[22px]">The whole book, page by page</h3>
+            <span className="text-[12px] tracking-[0.16em] text-white/45 uppercase">{BOOK_PAGES} pages · {BOOK.length} sections</span>
+          </div>
+          <div className="mt-6 sm:mt-8">
+            <BookMap />
+          </div>
+        </Stage>
+        <Stage background={BLACK} className="mt-6 p-5 sm:mt-8 sm:p-10">
+          <div className="mb-10 flex flex-wrap items-baseline justify-between gap-3 sm:mb-14">
+            <h3 className="text-[18px] font-semibold tracking-tight text-white sm:text-[22px]">Every kind of page</h3>
+            <span className="text-[12px] tracking-[0.16em] text-white/45 uppercase">{KIT_COUNT} page types</span>
+          </div>
+          <PageKit />
         </Stage>
         <Reveal variant="up" duration={1100}>
           <figure className="mt-10">
