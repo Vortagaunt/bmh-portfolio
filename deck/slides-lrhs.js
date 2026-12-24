@@ -619,6 +619,34 @@ const holidays = (n) => page("lrpaper", `
       </div>`).join("")}
   </div>`);
 
+/* In 3D (Dec 24): every live mark and holiday emblem as a solid object, from the
+   same two lists as the flat ones. The pictures are cut from the Blender renders
+   (scripts/cut-3d-site.mjs). It follows the holiday emblems, so the whole set has
+   been seen flat first; the main emblem leads and the rest fill the grid. */
+const pic3d = (file, small) => encodeURI(`img/3d/${small ? "small/" : ""}${file.replace(/\.\w+$/, ".webp")}`);
+const [LEAD_3D, ...REST_3D] = [...CAT.marks, ...HOLIDAYS];
+const COLS_3D = 9;
+const solid = (n) => page("lrpaper", `
+  ${kicker(n, "In 3D", false)}
+  <div class="display" style="font-size:140px;color:#0C0C0C;margin:52px 0 28px;">
+    The whole set, in 3D
+  </div>
+  <div style="font-size:44px;line-height:1.5;color:${GREY};max-width:3300px;text-wrap:balance;">
+    All ${words(REST_3D.length + 1)} emblems, rebuilt as solid objects: the letters step up in layers and the horse
+    stands on top. Each one is modelled from the same file as the flat mark, so there&rsquo;s still only one drawing.
+  </div>
+  <div style="flex:1;min-height:0;display:grid;grid-template-columns:1240px 1fr;gap:44px;margin-top:60px;">
+    <div style="display:flex;min-height:0;background:#FEFEFE;border-radius:32px;box-shadow:0 34px 80px -36px rgba(12,12,12,.35);">
+      ${fit(pic3d(LEAD_3D.file), 70)}
+    </div>
+    <div style="min-height:0;display:grid;grid-template-columns:repeat(${COLS_3D},1fr);grid-auto-rows:1fr;gap:18px;">
+      ${REST_3D.map((m) => `
+        <div style="display:flex;min-height:0;min-width:0;border-radius:18px;background:${m.ground === "dark" ? GREEN : "#FEFEFE"};">
+          ${fit(pic3d(m.file, true), 16)}
+        </div>`).join("")}
+    </div>
+  </div>`);
+
 /* game day — image band on top, caption field below */
 const gameDay = (n) => `<!doctype html><html><head><meta charset="utf-8"><style>${CSS}</style></head>
 <body><div class="slide greend" style="padding:0;">
@@ -636,7 +664,7 @@ const gameDay = (n) => `<!doctype html><html><head><meta charset="utf-8"><style>
 </div></body></html>`;
 
 /* stadium motion — the video-board pieces as their hold frames, in game order.
-   The same list the case study's chapter 07 reads (src/data/lrhs-stadium.json);
+   The same list the case study's chapter 08 reads (src/data/lrhs-stadium.json);
    prepare-assets copies the frames to img/stadium. Three lead, the rest follow in two rows. */
 const STADIUM = require("../src/data/lrhs-stadium.json").pieces;
 const STADIUM_LEAD = ["01-welcome-to-the-ranch", "02-touchdown", "10-mustangs-win"];
@@ -1092,8 +1120,10 @@ const ORDER = [
      The slides are still above (studentIds, staffIds) if that ever changes. */
   [apparel, "Apparel — the part students actually wear", "Applied"],
   [holidays, "Holiday emblems — the LR, all year round", "Applied"],
+  /* Dec 24: the 3D emblems. Cut this line to take the slide back out (the presenter script's numbers follow by hand). */
+  [solid, "In 3D — the whole set, as solid objects", "Applied"],
   [gameDay, "Game day — where Spirit Red earns its keep", "Applied"],
-  /* Nov 9: the stadium motion set, which the site has had since Oct 28 (chapter 07). No mention of the app here —
+  /* Nov 9: the stadium motion set, which the site has had since Oct 28 (chapter 08 now). No mention of the app here —
      the video-board templates belong to the reveal. Cut this line to take the slide back out. */
   [stadium, "The video board — game day, on the big board", "Applied"],
   [oneMore, "One more thing…", "One more thing"],

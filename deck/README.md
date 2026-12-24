@@ -42,10 +42,19 @@ Apparel, before Game day), the case study's Applied chapter and the guidelines
 page all read that list. The validator checks the SVGs against the export folder
 too. The Halloween photo version is a WebP (2000 px), since it is a picture.
 
+### The 3D emblems
+
+Every live mark and holiday emblem also exists as a solid object, made in Blender
+from its own SVG. `scripts/cut-3d-site.mjs` cuts the web pictures into
+`public/images/lrhs-3d` (a `small` copy of each for the tiles). The case study's
+chapter 07, the deck's "In 3D" slide (after Holiday emblems) and the last pages of
+the marks PDF show them, straight from the two lists above, and the validator fails
+if a picture is missing.
+
 ### Stadium motion
 
 `src/data/lrhs-stadium.json` lists the twenty-one video-board pieces in game order.
-The case study's chapter 07 plays their 1080p loops; the deck's "Game day, on
+The case study's chapter 08 plays their 1080p loops; the deck's "Game day, on
 the big board" slide (after Game day, the last slide before "One more thing…")
 shows their hold frames from `public/images/lrhs-stadium`. The slide says
 nothing about how they are made: the video-board templates are part of the

@@ -104,9 +104,10 @@ mk(path.join(IMG, "studio"));
 }
 
 /* ---- 4. campus audit, apparel, signage, IDs, the holiday emblems, the Studio examples and the stadium hold frames, straight from the site ---- */
-for (const [src, dst] of [["lrhs-audit", "audit"], ["lrhs-apparel", "apparel"], ["lrhs-signage", "signage"], ["lrhs-powerhouse", "powerhouse"], ["lrhs-ids", "ids"], ["lrhs-holidays", "holidays"], ["lrhs-studio-examples", "studio-examples"], ["lrhs-stadium", "stadium"]]) {
+for (const [src, dst] of [["lrhs-audit", "audit"], ["lrhs-apparel", "apparel"], ["lrhs-signage", "signage"], ["lrhs-powerhouse", "powerhouse"], ["lrhs-ids", "ids"], ["lrhs-holidays", "holidays"], ["lrhs-studio-examples", "studio-examples"], ["lrhs-stadium", "stadium"], ["lrhs-3d", "3d"], ["lrhs-3d/small", "3d/small"]]) {
   const from = pub(src);
   let c = 0;
-  for (const f of fs.readdirSync(from)) { fs.copyFileSync(path.join(from, f), path.join(IMG, dst, f)); c++; }
+  mk(path.join(IMG, dst));
+  for (const f of fs.readdirSync(from)) if (fs.statSync(path.join(from, f)).isFile()) { fs.copyFileSync(path.join(from, f), path.join(IMG, dst, f)); c++; }
   console.log(`${dst.padEnd(10)}: ${c}`);
 }

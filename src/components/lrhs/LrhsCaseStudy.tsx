@@ -277,6 +277,26 @@ const HOLIDAYS = LRHS_HOLIDAYS.holidays.map((h) => ({
   detail: h.detail,
 }));
 
+/* Every mark and holiday emblem as a solid object, in catalogue order: the same
+   two lists again, so nothing can be missing. The pictures are cut from the
+   Blender renders by scripts/cut-3d-site.mjs; tiles use the small copy and the
+   lightbox the large one. The main emblem comes first and opens the chapter. */
+const SOLID = [
+  ...MARKS.map((m) => ({ ...m, group: FAMILIES.find((f) => f.id === m.family)?.name ?? "", dark: m.ground === "dark" })),
+  ...LRHS_HOLIDAYS.holidays.map((h) => ({ ...h, group: "Holiday emblems", dark: false })),
+].map((m) => {
+  const file = encodeURI(m.file.replace(/\.\w+$/, ".webp"));
+  return {
+    src: `/images/lrhs-3d/${file}`,
+    small: `/images/lrhs-3d/small/${file}`,
+    alt: `${m.name}, in 3D`,
+    title: m.name,
+    project: m.group,
+    panel: m.dark ? ("green" as const) : ("paper" as const),
+  };
+});
+const [SOLID_LEAD, ...SOLID_REST] = SOLID;
+
 const PILLARS = [
   ["Proud", "We celebrate our scholars, athletes, and artists loudly and often. Game-day energy, all year."],
   ["Grounded", "Welcoming and clear for every family. Spirited, never corporate; confident, never loud for its own sake."],
@@ -761,9 +781,67 @@ export function LrhsCaseStudy() {
         </Part>
       </Chapter>
 
-      {/* ── 07 Stadium motion ─────────────────────────────────────── */}
+      {/* ── 07 In 3D ──────────────────────────────────────────────── */}
       <Chapter
         n={7}
+        id="in-3d"
+        title="The whole set, in 3D"
+        lede={`All *${SOLID.length} emblems*, rebuilt as solid objects: the letters step up in layers and the horse stands on top. Each one is modelled from the *same file* as the flat mark, so there's still only one drawing.`}
+      >
+        <figure>
+          <div className="media-elevated relative w-full overflow-hidden rounded-[18px] sm:rounded-[24px]" style={{ aspectRatio: "16 / 9", background: PAPER_TILE }}>
+            <ZoomImage
+              src={SOLID_LEAD.src}
+              alt={SOLID_LEAD.alt}
+              fill
+              sizes="(min-width: 1440px) 1380px, 100vw"
+              className="object-contain p-[4%]"
+              zoomItems={SOLID}
+              zoomIndex={0}
+            />
+          </div>
+          <Caption title={SOLID_LEAD.title}>Black, white and green each sit on their own level, with the horse raised above both letters.</Caption>
+        </figure>
+
+        <Part
+          title="Same drawing, now solid"
+          body="Look at the emblem straight on and it's the *same mark*: every edge of the 3D version sits where the flat one puts it. Only the light is new. Drag across the picture to compare."
+        >
+          <CompareSlider
+            before={{ src: "/images/lrhs-3d/compare/flat.webp", alt: "The flat emblem", label: "Flat" }}
+            after={{ src: "/images/lrhs-3d/compare/solid.webp", alt: "The 3D emblem, seen straight on", label: "3D" }}
+            aspect="16 / 10"
+            fit="contain"
+            ground={PAPER_TILE}
+            initial={50}
+          />
+        </Part>
+
+        <ul className="mt-12 grid grid-cols-3 gap-x-2 gap-y-5 sm:mt-16 sm:grid-cols-4 sm:gap-x-4 sm:gap-y-6 lg:grid-cols-6">
+          {SOLID_REST.map((m, i) => (
+            <li key={m.src}>
+              <figure>
+                <div className="media-elevated relative w-full overflow-hidden" style={{ aspectRatio: "1 / 1", background: m.panel === "green" ? GREEN : PAPER_TILE }}>
+                  <ZoomImage
+                    src={m.small}
+                    alt={m.alt}
+                    fill
+                    sizes="(min-width: 1024px) 220px, (min-width: 640px) 24vw, 32vw"
+                    className="object-contain p-[8%]"
+                    zoomItems={SOLID}
+                    zoomIndex={i + 1}
+                  />
+                </div>
+                <Caption title={m.title} />
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </Chapter>
+
+      {/* ── 08 Stadium motion ─────────────────────────────────────── */}
+      <Chapter
+        n={8}
         id="stadium"
         title="Game day, on the big board"
         lede={`Friday nights at *The Ranch* need more than a still logo. ${Say(STADIUM.length)} silent video-board pieces, one for each moment of a game — and *Spirit Red*, saved all week, finally gets the full screen.`}

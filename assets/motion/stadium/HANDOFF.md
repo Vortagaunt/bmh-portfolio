@@ -52,7 +52,7 @@ The first set, made in a Claude chat linked to the PC. It's kept here as a refer
   - The disk check and `.done` markers make runs resumable.
 - **Outputs:** ProRes 422 HQ `.mov` at 4K and 8K, H.264 4K MP4, H.265 8K MP4, and a poster PNG. 01 and 10 also get `-once` versions that stop on the hold. GIFs for the site come from `GIF=1280`. The default frame rate is 59.94, and the 8K run uses 29.97 (`render-8k.cmd`).
 - **Where it's used:**
-  - The case study's chapter 07 and deck slide 22, "Game day, on the big board". Both read `src/data/lrhs-stadium.json`.
+  - The case study's chapter 08 and deck slide 23, "Game day, on the big board". Both read `src/data/lrhs-stadium.json`.
   - 1080p loops in `public/videos/stadium/` and hold frames in `public/images/lrhs-stadium/`.
   - 8K masters in `13 Stadium motion\` inside the LRHS Redesign folder.
 - **Mustang Studio's Video board group** (11 templates, 1920×1080, title-safe box, readability check) is a separate, editable cousin. It uses the app's own motion presets, not these renders.

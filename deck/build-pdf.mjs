@@ -12,8 +12,9 @@
  *
  * One file comes out by default (Oct 12, Bronx: "make the pdf just the pages
  * where it is only the marks"):
- *   Bronx-Hanratty-LRHS-Marks.pdf   every mark, one to a page — no slides, no
- *       divider, no script. Bookmarks go family → mark; real document properties.
+ *   Bronx-Hanratty-LRHS-Marks.pdf   every mark, one to a page, then the whole set
+ *       in 3D, ten to a page — no slides, no divider, no script. Bookmarks go
+ *       family → mark; real document properties.
  *
  * The two older editions are still here, behind EDITIONS=1:
  *   Bronx-Hanratty-LRHS-Presentation-and-Marks.pdf  slides, marks, then the
@@ -114,6 +115,15 @@ body{font-family:'InterV',sans-serif;-webkit-font-smoothing:antialiased;}
 .mk.dark .panel{background:${GREEN};box-shadow:0 16px 40px -20px rgba(0,0,0,.8),
        inset 0 0 0 1px rgba(255,255,255,.1);}
 .panel img{max-width:100%;max-height:100%;object-fit:contain;}
+.solid{background:${PAPER};color:${INK};padding:36px 56px 34px;display:flex;flex-direction:column;}
+.solid .kick{margin-bottom:12px;} .solid .kt{color:${GREY};}
+.solid .nm{font-size:34px;margin-bottom:18px;}
+.solid .grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:1fr 1fr;gap:16px 14px;}
+.solid figure{display:flex;flex-direction:column;min-height:0;min-width:0;}
+.solid .tile{flex:1;min-height:0;border-radius:11px;position:relative;background:#fff;box-shadow:0 1px 2px rgba(12,12,12,.06),0 14px 32px -18px rgba(12,12,12,.3);}
+.solid .tile.dark{background:${GREEN};}
+.solid .tile img{position:absolute;inset:11px;width:calc(100% - 22px);height:calc(100% - 22px);object-fit:contain;}
+.solid figcaption{font-size:10.5px;font-weight:600;margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .div{background:${GREEN_DEEP};color:#FCFCFC;display:flex;flex-direction:column;
      justify-content:center;padding:42px 56px;}
 .div .nm{font-size:60px;margin-bottom:18px;}
@@ -161,13 +171,36 @@ const markPage = ([file, name, cat, note, ground, status, , fileName], i) => `
   <div class="panel"><img src="img/marks/${file}.png" alt="${name}"></div>
 </div>`;
 
+/* The whole set in 3D, after the marks: ten to a page, the marks and then the
+   holiday emblems, from the same two lists as everything else. */
+const HOLIDAYS = JSON.parse(fs.readFileSync(path.join(here, "..", "src", "data", "lrhs-holidays.json"), "utf8")).holidays;
+const inTens = (list, title) => Array.from({ length: Math.ceil(list.length / 10) }, (_, i) => ({ title, list: list.slice(i * 10, i * 10 + 10) }));
+const SOLID = [...inTens(CAT.marks, "The marks, in 3D"), ...inTens(HOLIDAYS, "The holiday emblems, in 3D")];
+const name3d = (m) => m.file.replace(/\.\w+$/, "");
+/* Chrome stores a see-through picture uncompressed (the PDF went from 9 to 41 MB),
+   so each one goes in as a JPG already sitting on its tile's colour. */
+fs.mkdirSync(path.join(here, "img", "3d", "print"), { recursive: true });
+await Promise.all([...CAT.marks, ...HOLIDAYS].map((m) => sharp(path.join(here, "img", "3d", `${name3d(m)}.webp`))
+  .resize({ width: 900, height: 900, fit: "inside" }).flatten({ background: m.ground === "dark" ? GREEN : "#FFFFFF" })
+  .jpeg({ quality: 90, chromaSubsampling: "4:4:4" }).toFile(path.join(here, "img", "3d", "print", `${name3d(m)}.jpg`))));
+const solidPage = ({ title, list }, i) => `
+<div class="pg solid">
+  <div class="kick"><span class="dot">3D</span><span class="kt">In 3D · page ${i + 1} of ${SOLID.length}</span></div>
+  <div class="nm">${title}</div>
+  <div class="grid">${list.map((m) => `
+    <figure><div class="tile ${m.ground === "dark" ? "dark" : ""}"><img src="${encodeURI(`img/3d/print/${name3d(m)}.jpg`)}" alt="${m.name}, in 3D"></div>
+      <figcaption>${m.name}</figcaption></figure>`).join("")}
+  </div>
+</div>`;
+const library = () => [...MARKS.map(markPage), ...SOLID.map(solidPage)].join("\n");
+
 const slides = EDITIONS ? fs.readdirSync(path.join(here, "slides-jpg")).filter((f) => f.endsWith(".jpg")).sort() : [];
 const doc = (pages) => `<!doctype html><html><head><meta charset="utf-8"><style>${CSS}</style></head><body>
 ${pages}
 </body></html>`;
 const html = doc(`${slides.map((f) => slidePage(f)).join("\n")}
 ${dividerPage()}
-${MARKS.map(markPage).join("\n")}`);
+${library()}`);
 
 const browser = await chromium.launch({
   executablePath: process.env.CHROME || "C:/Program Files/Google/Chrome/Application/chrome.exe",
@@ -187,7 +220,7 @@ async function print(name, content) {
   if (process.env.KEEP) console.log("kept:", tmp); else fs.unlinkSync(tmp);
   return buf;
 }
-const marksPdf = await print("marks", doc(MARKS.map(markPage).join("\n")));
+const marksPdf = await print("marks", doc(library()));
 let mainPdf, lightPdf, dividerPdf;
 if (EDITIONS) {
   mainPdf = await print("main", html);
@@ -202,7 +235,7 @@ if (EDITIONS) {
   }
   lightPdf = await print("light", doc(`${slides.map((f) => slidePage(f, "slides-jpg/light")).join("\n")}
   ${dividerPage()}
-  ${MARKS.map(markPage).join("\n")}`));
+  ${library()}`));
   dividerPdf = await print("script", doc(scriptDivider()));
 }
 await browser.close();
@@ -246,6 +279,8 @@ function markItems(first) {
     fam.children.push({ title: row[1], page: pageNo });
   });
   for (const fam of fams) fam.title += `  (${fam.children.length})`;
+  fams.push({ id: "3d", title: "In 3D", page: first + MARKS.length, open: false,
+    children: SOLID.map((s, k) => ({ title: `${s.title}: ${s.list[0].name} to ${s.list.at(-1).name}`, page: first + MARKS.length + k })) });
   return fams;
 }
 function outlineItems(withScript) {
@@ -257,7 +292,7 @@ function outlineItems(withScript) {
     sec.children.push({ title: `${i + 1}  ${m.title}`, page: i });
   });
   items.push({ title: "The mark library", page: slides.length, open: false, children: markItems(slides.length + 1) });
-  if (withScript) items.push({ title: "Presenter script", page: slides.length + 1 + MARKS.length });
+  if (withScript) items.push({ title: "Presenter script", page: slides.length + 1 + MARKS.length + SOLID.length });
   return items;
 }
 /* the QR code and the addresses on the slides, as links */
@@ -308,14 +343,14 @@ async function build(file, withScript) {
   addOutline(pdf, markItems(0));
   pdf.setTitle("Lakewood Ranch High School — The Mustang Mark Library", { showInWindowTitleBar: true });
   pdf.setAuthor("Bronx Hanratty");
-  pdf.setSubject(`All ${LIVE} marks in ${FAMS} families, one to a page, and the ${RETIRED} retired ones. Concept work · not affiliated with the school district.`);
+  pdf.setSubject(`All ${LIVE} marks in ${FAMS} families, one to a page, the ${RETIRED} retired ones, and the whole set in 3D. Concept work · not affiliated with the school district.`);
   pdf.setKeywords(["Lakewood Ranch High School", "Mustangs", "brand system", "mark library", "bronxhanratty.me"]);
   pdf.setCreator("deck/build-pdf.mjs");
   pdf.setProducer("Chrome + pdf-lib");
   pdf.setLanguage("en-US");
   fs.writeFileSync(MARKS_PDF, await pdf.save());
   const mb = (fs.statSync(MARKS_PDF).size / 1048576).toFixed(2);
-  console.log(`${path.basename(MARKS_PDF)}  ${pdf.getPageCount()} pages (${LIVE} live + ${RETIRED} retired marks), bookmarks  ${mb}MB`);
+  console.log(`${path.basename(MARKS_PDF)}  ${pdf.getPageCount()} pages (${LIVE} live + ${RETIRED} retired marks + ${SOLID.length} in 3D), bookmarks  ${mb}MB`);
 }
 if (EDITIONS) {
   await build(OUT, true);

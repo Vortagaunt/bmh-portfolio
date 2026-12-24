@@ -11,7 +11,8 @@
  *     dark ink on green), measured from the rendered artwork
  *
  * It also checks the holiday emblems (src/data/lrhs-holidays.json) are all in
- * public/images/lrhs-holidays, and nothing else is.
+ * public/images/lrhs-holidays, and nothing else is, and that every live mark and
+ * holiday emblem has its 3D pictures in public/images/lrhs-3d (scripts/cut-3d-site.mjs).
  *
  * Optional: pass the source folder the marks were exported to, and it will also
  * check the library (and the holiday SVGs) match it byte for byte — the marks were renamed in that
@@ -40,6 +41,13 @@ const holFiles = holidays.map((h) => h.file);
 const problems = [];
 for (const f of holFiles) if (!fs.existsSync(path.join(HOL_DIR, f))) problems.push(`holiday emblem listed but missing: ${f}`);
 for (const f of fs.readdirSync(HOL_DIR)) if (!holFiles.includes(f)) problems.push(`in lrhs-holidays but not listed: ${f}`);
+/* the 3D pictures: one per live mark and holiday emblem, large and small, and nothing left over */
+const names3d = [...cat.marks, ...holidays].map((m) => m.file.replace(/\.\w+$/, ".webp"));
+for (const d of ["", "small"]) {
+  const dir = path.join(root, "public", "images", "lrhs-3d", d), have = fs.readdirSync(dir).filter((f) => f.endsWith(".webp"));
+  for (const f of names3d) if (!have.includes(f)) problems.push(`no 3D picture: ${path.join(d, f)}`);
+  for (const f of have) if (!names3d.includes(f)) problems.push(`3D picture for an emblem that isn't listed: ${path.join(d, f)}`);
+}
 /* the library is SVG, plus one PNG mark (LRHS Claw Emblem.png) */
 const isMark = (f) => /\.(svg|png)$/i.test(f);
 const onDisk = fs.readdirSync(DIR).filter(isMark).sort();
@@ -90,6 +98,6 @@ if (source) {
 const byFam = {};
 for (const m of cat.marks) byFam[m.family] = (byFam[m.family] || 0) + 1;
 console.log(`library: ${cat.marks.length} live + ${cat.retired.length} retired  ${JSON.stringify(byFam)}` +
-  `  + ${holFiles.length} holiday emblems` + (source ? `  (checked against ${source})` : ""));
+  `  + ${holFiles.length} holiday emblems, ${names3d.length} in 3D` + (source ? `  (checked against ${source})` : ""));
 if (problems.length) { console.error("FAIL:\n  " + problems.join("\n  ")); process.exit(1); }
 console.log("ok: folder, catalogue, families and grounds all agree");
