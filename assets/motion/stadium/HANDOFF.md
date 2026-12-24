@@ -102,4 +102,4 @@ The first set, made in a Claude chat linked to the PC. It's kept here as a refer
 | Site and deck data | `src/data/lrhs-stadium.json`; `public/videos/stadium/`, `public/images/lrhs-stadium/`; `deck/slides-lrhs.js` (stadium slide) |
 | Rendered masters | `D:\Projects\LRHS Redesign - Bronx Hanratty\13 Stadium motion\` (v2) and `LRHS-Stadium-Motion-4K` / `-8K` (v1) |
 | Fonts | `deck/fonts/industry-black.otf` (licensed, untracked); Hanken Grotesk in Windows Fonts and in `v1-python/fonts/` |
-| Brand rules | Project docs `Image-Playbook.md` and `BMH-Project-Knowledge.md` |
+| Brand rules | `assets/motion/stadium/Image-Playbook.md` (copy of the Project doc) |

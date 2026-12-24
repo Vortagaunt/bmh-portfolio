@@ -10,7 +10,7 @@ I want to remake the Lakewood Ranch High School stadium video-board motion graph
 1. `assets/motion/stadium/HANDOFF.md`: both earlier versions, the brand rules and every mistake we already made. Don't repeat any of them.
 2. `assets/motion/stadium/kit.mjs`, `pieces.mjs` and `scripts/render-stadium-motion.mjs`: v2, the current renderer.
 3. `assets/motion/stadium/v1-python/` and `reference/v1-contact-sheet.jpg`: v1, for its ideas (scrolling Industry Black rows, the noise meter, the goalpost draw-on, confetti).
-4. `src/data/lrhs-stadium.json`, `src/data/lrhs-marks.json`, and the Image Playbook in the Project docs.
+4. `src/data/lrhs-stadium.json`, `src/data/lrhs-marks.json`, and `assets/motion/stadium/Image-Playbook.md` (brand tokens and the quality checklist).
 5. Look at the current output before you plan: `assets/motion/stadium/preview/` and the hold frames in `public/images/lrhs-stadium/`.
 
 **What "better" means here:**
