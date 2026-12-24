@@ -6,6 +6,8 @@ Written 2026-12-24.
 
 ---
 
+**Version 3 is done and is the current set:** [`v3/README.md`](v3/README.md) says what it is and how to run it, [`v3/PLAN.md`](v3/PLAN.md) says why. It is 4K only, by decision. What follows is the history up to v2, and the rules, which still hold.
+
 ## 1. The versions so far
 
 ### v1: Python / Pillow (Oct 25, 2026), in `v1-python/`
@@ -94,12 +96,13 @@ The first set, made in a Claude chat linked to the PC. It's kept here as a refer
 ## 4. Where things live
 | What | Where |
 |---|---|
+| **v3 (current)** | `scripts/render-stadium-v3.mjs`, `assets/motion/stadium/v3/`; site copies: `scripts/cut-stadium-site.mjs` |
 | v2 renderer | `scripts/render-stadium-motion.mjs` |
 | v2 kit and pieces | `assets/motion/stadium/kit.mjs`, `pieces.mjs`, `lineup.json`, `preview/` |
 | v2 batch files | `assets/motion/stadium/render-8k.cmd`, `render-lineup.cmd` |
 | v1 (this handoff) | `assets/motion/stadium/v1-python/` |
 | Reference sheet | `assets/motion/stadium/reference/v1-contact-sheet.jpg` |
 | Site and deck data | `src/data/lrhs-stadium.json`; `public/videos/stadium/`, `public/images/lrhs-stadium/`; `deck/slides-lrhs.js` (stadium slide) |
-| Rendered masters | `D:\Projects\LRHS Redesign - Bronx Hanratty\13 Stadium motion\` (v2) and `LRHS-Stadium-Motion-4K` / `-8K` (v1) |
+| Rendered masters | `D:\Projects\LRHS Redesign - Bronx Hanratty\14 Stadium motion v3\` (v3), `13 Stadium motion\` (v2) and `LRHS-Stadium-Motion-4K` / `-8K` (v1) |
 | Fonts | `deck/fonts/industry-black.otf` (licensed, untracked); Hanken Grotesk in Windows Fonts and in `v1-python/fonts/` |
 | Brand rules | `assets/motion/stadium/Image-Playbook.md` (copy of the Project doc) |

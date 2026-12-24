@@ -44,7 +44,7 @@ too. The Halloween photo version is a WebP (2000 px), since it is a picture.
 
 ### Stadium motion
 
-`src/data/lrhs-stadium.json` lists the eleven video-board pieces in game order.
+`src/data/lrhs-stadium.json` lists the twenty-one video-board pieces in game order.
 The case study's chapter 07 plays their 1080p loops; the deck's "Game day, on
 the big board" slide (after Game day, the last slide before "One more thing…")
 shows their hold frames from `public/images/lrhs-stadium`. The slide says

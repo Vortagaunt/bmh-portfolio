@@ -47,7 +47,7 @@ const mark = (file: string) => `/images/lrhs-marks/${encodeURI(file)}`;
 
 /* Numbers written out where they open a sentence or a heading. */
 const WORDS: Record<number, string> = {
-  5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten", 11: "eleven", 12: "twelve", 19: "nineteen", 25: "twenty-five",
+  5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten", 11: "eleven", 12: "twelve", 19: "nineteen", 21: "twenty-one", 25: "twenty-five",
   26: "twenty-six", 27: "twenty-seven", 28: "twenty-eight", 29: "twenty-nine", 30: "thirty", 33: "thirty-three",
   40: "forty", 41: "forty-one", 42: "forty-two", 45: "forty-five", 47: "forty-seven", 54: "fifty-four", 80: "eighty",
   91: "ninety-one",
@@ -199,8 +199,8 @@ const AUDIT = [
 
 /* Stadium video-board motion, in game order — the same list the deck's
    "Game day, on the big board" slide reads (src/data/lrhs-stadium.json). The
-   1080p site loops (public/videos/stadium/) are cut from the 8K renders
-   (scripts/render-stadium-motion.mjs); the stills are each piece's hold frame. */
+   1080p site loops (public/videos/stadium/) and each piece's hold frame are cut
+   from the 4K renders (scripts/render-stadium-v3.mjs, cut-stadium-site.mjs). */
 const STADIUM = LRHS_STADIUM.pieces.map(({ file, name, when }) => ({
   file,
   name,
@@ -209,7 +209,12 @@ const STADIUM = LRHS_STADIUM.pieces.map(({ file, name, when }) => ({
   poster: `/images/lrhs-stadium/${file}.jpg`,
   alt: `Stadium video-board motion graphic — ${name}`,
 }));
+/* The first piece opens the chapter, two get room of their own, and the other
+   eighteen fill the grid in game order. */
+const STADIUM_LEADS = ["20-hype-intro", "02-touchdown"];
 const [STADIUM_OPENER, ...STADIUM_REST] = STADIUM;
+const STADIUM_LEAD = STADIUM_REST.filter((p) => STADIUM_LEADS.includes(p.file));
+const STADIUM_GRID = STADIUM_REST.filter((p) => !STADIUM_LEADS.includes(p.file));
 
 const APPAREL = [
   ["cap.png", "Cap", "Embroidered"],
@@ -776,11 +781,11 @@ export function LrhsCaseStudy() {
         </figure>
 
         <Part
-          title="Build in, hold, clear"
-          body="Every piece follows the same beat: it *builds in*, *holds* long enough to read from the far stands, then clears back to the bare green field — so any of them can sit on the board as a loop. No audio: the stadium runs its own sound. Each one is mastered at *8K*, so it stays sharp on a board of any size."
+          title="One stadium, every moment"
+          body="Every piece happens in the same place: a dark stadium, built in 3D, with the lights coming on. The first hit lands *within half a second*, the word *holds* long enough to read from the far stands, then the field clears for the next one. Each comes three ways: full screen, a *seamless loop* to leave on the board, and a *see-through strip* to run over live video. All in 4K, all silent. The stadium runs its own sound."
         >
           <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6">
-            {STADIUM_REST.slice(0, 4).map((p) => (
+            {STADIUM_LEAD.map((p) => (
               <li key={p.file}>
                 <figure>
                   <div className="media-elevated relative w-full overflow-hidden bg-[#033922]" style={{ aspectRatio: "16 / 9" }}>
@@ -794,7 +799,7 @@ export function LrhsCaseStudy() {
         </Part>
 
         <ul className="mt-12 grid grid-cols-1 gap-4 sm:mt-16 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
-          {STADIUM_REST.slice(4).map((p) => (
+          {STADIUM_GRID.map((p) => (
             <li key={p.file}>
               <figure>
                 <div className="media-elevated relative w-full overflow-hidden bg-[#033922]" style={{ aspectRatio: "16 / 9" }}>

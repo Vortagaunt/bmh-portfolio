@@ -1,0 +1,6 @@
+{
+  "about": "Player of the Game (piece 17). One video per entry. PLACEHOLDERS ONLY: never put real student names or photos in the repo. For a real game copy this file to a folder outside the repo, fill it in, and run with DATA=<that folder>. photo is optional. stats: one, two or three, each about eight characters (142 YDS, 2 TD).",
+  "entries": [
+    {"placeholder": true, "first": "Player", "last": "Name", "stats": ["000 YDS", "00 CAR", "0 TD"], "photo": null}
+  ]
+}

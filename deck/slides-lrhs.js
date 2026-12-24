@@ -637,7 +637,7 @@ const gameDay = (n) => `<!doctype html><html><head><meta charset="utf-8"><style>
 
 /* stadium motion — the video-board pieces as their hold frames, in game order.
    The same list the case study's chapter 07 reads (src/data/lrhs-stadium.json);
-   prepare-assets copies the frames to img/stadium. Three lead, the rest follow. */
+   prepare-assets copies the frames to img/stadium. Three lead, the rest follow in two rows. */
 const STADIUM = require("../src/data/lrhs-stadium.json").pieces;
 const STADIUM_LEAD = ["01-welcome-to-the-ranch", "02-touchdown", "10-mustangs-win"];
 const stadiumTile = (p, big) => `
@@ -653,15 +653,15 @@ const stadium = (n) => page("lrpaper", `
     Game day, on the big board
   </div>
   <div style="font-size:44px;line-height:1.5;color:${GREY};max-width:3300px;text-wrap:balance;">
-    ${cap(words(STADIUM.length))} silent pieces for the stadium&rsquo;s video board, one for each moment of a game. Each builds in,
-    holds long enough to read from the far stands, then clears back to the green &mdash; and Spirit Red
+    ${cap(words(STADIUM.length))} silent pieces for the stadium&rsquo;s video board, one for each moment of a game. The first hit
+    lands within half a second, the word holds long enough to read from the far stands, and Spirit Red
     finally gets the full screen.
   </div>
-  <div style="flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:52px;margin-top:40px;">
+  <div style="flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:44px;margin-top:36px;">
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:56px;">
       ${STADIUM.filter((p) => STADIUM_LEAD.includes(p.file)).map((p) => stadiumTile(p, true)).join("")}
     </div>
-    <div style="display:grid;grid-template-columns:repeat(${STADIUM.length - STADIUM_LEAD.length},1fr);gap:32px;">
+    <div style="display:grid;grid-template-columns:repeat(${Math.ceil((STADIUM.length - STADIUM_LEAD.length) / 2)},1fr);gap:30px 28px;">
       ${STADIUM.filter((p) => !STADIUM_LEAD.includes(p.file)).map((p) => stadiumTile(p, false)).join("")}
     </div>
   </div>`);

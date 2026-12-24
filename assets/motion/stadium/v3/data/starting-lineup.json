@@ -1,0 +1,6 @@
+{
+  "about": "Starting Lineup (piece 08). One video per entry. PLACEHOLDERS ONLY: never put real student names or photos in the repo. For a real game copy this file to a folder outside the repo, fill it in, and run with DATA=<that folder>. photo is optional: a file name in that same folder, portrait, at least 1100 x 1600. position: what fits in about four capitals (QB, WR, OL).",
+  "entries": [
+    {"placeholder": true, "number": "00", "first": "Player", "last": "Name", "position": "POS", "photo": null}
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "about": "Senior Night (piece 18). One video per senior. PLACEHOLDERS ONLY: never put real student names or photos in the repo. For the real night copy this file to a folder outside the repo, fill it in, and run with DATA=<that folder>. photo is optional: without it the plaque carries the school crest. activity: one or two short words (FOOTBALL, BAND, CHEER).",
+  "entries": [
+    { "placeholder": true, "first": "Senior", "last": "Name", "activity": "ACTIVITY", "classOf": "20XX", "photo": null }
+  ]
+}
