@@ -48,6 +48,7 @@ const LOG: [string, string][] = [
   ["08.2026", "Cabinet 05: Half-Life on Xash3D — bring your own copy"],
   ["08.2026", "Cabinet 06: Wolfenstein 3D boots on DOSBox"],
   ["08.2026", "the site learns the dark"],
+  ["01.2027", "the iPod leaves the footer, rebuilt: a real click wheel, Photos, Music Quiz"],
   ["NOW", "you found the door, knew the words, and walked in"],
 ];
 

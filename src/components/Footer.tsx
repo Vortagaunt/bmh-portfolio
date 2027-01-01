@@ -1,6 +1,5 @@
 import { FloretIcon } from "./icons";
 import { Reveal } from "./Reveal";
-import { IpodDock } from "./IpodDock";
 import { INSTAGRAM_URL } from "@/data/instagram";
 
 const contactLinks = [
@@ -15,7 +14,7 @@ export function Footer() {
     <footer id="contact" className="relative scroll-mt-16">
       {/* Let's talk reveal area */}
       <div className="relative overflow-hidden px-5 pt-16 pb-20 sm:px-8 sm:pb-24">
-        <div className="relative mx-auto min-h-[520px] max-w-[1280px] sm:min-h-[640px]">
+        <div className="relative mx-auto flex min-h-[400px] max-w-[1280px] flex-col justify-between sm:min-h-[500px]">
           {/* Outline italic Let's Talk backdrop */}
           <Reveal
             variant="fade"
@@ -32,24 +31,9 @@ export function Footer() {
             Let&apos;s Talk
           </Reveal>
 
-          {/* iPod music player + caption row */}
-          <div className="relative z-10 grid grid-cols-12 gap-6 pt-8">
-            <Reveal variant="scale" duration={1300} className="col-span-12 md:col-span-4 md:col-start-2">
-              <div className="relative w-full max-w-[260px]">
-                <span className="absolute -top-7 left-0 z-10 px-1 text-[11px] tracking-tight text-ink/70">
-                  now-playing.obj
-                </span>
-                <IpodDock />
-              </div>
-            </Reveal>
-
-            <Reveal
-              variant="up"
-              delay={150}
-              duration={1200}
-              className="col-span-12 md:col-span-4 md:col-start-6 pt-2 md:pt-12"
-            >
-              <p className="max-w-[260px] text-[15px] leading-[1.45] text-ink">
+          <div className="relative z-10 pt-8 md:pl-[8.333%]">
+            <Reveal variant="up" duration={1200}>
+              <p className="max-w-[15ch] font-display text-[clamp(28px,3.6vw,46px)] leading-[1.08] font-semibold tracking-[-0.035em] text-ink">
                 If you&apos;ve scrolled this far, we should probably talk.
               </p>
             </Reveal>
@@ -60,7 +44,7 @@ export function Footer() {
             variant="up"
             delay={300}
             duration={1100}
-            className="relative z-10 mt-24 flex flex-wrap justify-start gap-x-8 gap-y-3 text-[14px] text-ink sm:mt-48 sm:justify-end sm:gap-12"
+            className="relative z-10 mt-16 flex flex-wrap justify-start gap-x-8 gap-y-3 text-[14px] text-ink sm:justify-end sm:gap-12"
           >
             {contactLinks.map((link) => (
               <a

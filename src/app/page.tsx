@@ -4,6 +4,7 @@ import { IntroOverlay } from "@/components/IntroOverlay";
 import { Hero } from "@/components/Hero";
 import { InTheNews } from "@/components/InTheNews";
 import { ToolStack } from "@/components/ToolStack";
+import { IpodSection } from "@/components/ipod/IpodSection";
 import { Works } from "@/components/Works";
 import { Archive } from "@/components/Archive";
 import { ArchivePiece } from "@/components/ArchivePiece";
@@ -31,6 +32,7 @@ export default function Home() {
         <Hero />
         <InTheNews />
         <ToolStack />
+        <IpodSection />
         <Works />
         <Archive />
         <ArchivePiece />
